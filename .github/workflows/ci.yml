@@ -13,5 +13,12 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v3
 
-      - name: Display success message
+      - name: Build Step
         run: echo "Build successful!"
+
+      - name: Notify Slack
+        if: success()
+        run: |
+          curl -X POST -H 'Content-type: application/json' \
+          --data '{"text":"Build Successful 🚀"}' \
+          ${{ secrets.SLACK_WEBHOOK }}
